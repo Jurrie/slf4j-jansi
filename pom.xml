@@ -3,7 +3,7 @@
 
 	<groupId>org.jurr.java.slf4j.jansi</groupId>
 	<artifactId>slf4j-jansi</artifactId>
-	<version>1.0.0-SNAPSHOT</version>
+	<version>1.0.0</version>
 
 	<name>SLF4J logger that logs to the console using JAnsi</name>
 	<description>This is a simple SLF4J logger that uses JAnsi to get collored logging on your console. Simply add it to your classpath.</description>
@@ -29,7 +29,7 @@
 		<connection>scm:git:git@github.com:Jurrie/slf4j-jansi.git</connection>
 		<developerConnection>scm:git:git@github.com:Jurrie/slf4j-jansi.git</developerConnection>
 		<url>https://github.com/Jurrie/slf4j-jansi/tree/main</url>
-		<tag>HEAD</tag>
+		<tag>slf4j-jansi-1.0.0</tag>
 	</scm>
 
 	<properties>
