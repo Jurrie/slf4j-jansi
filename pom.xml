@@ -38,7 +38,8 @@
 		<java.runtime.version>8</java.runtime.version><!-- We want this jar to be usable on Java 1.8 and up -->
 		<java.compile.version>11</java.compile.version><!-- We need to compile with Java 11 or higher -->
 		<slf4j.version>2.1.0-alpha1</slf4j.version>
-		<jansi.version>2.4.1</jansi.version>
+		<jansi.version>2.4.3</jansi.version>
+		<junit.jupiter.version>5.14.4</junit.jupiter.version>
 	</properties>
 
 	<dependencies>
@@ -52,6 +53,19 @@
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
 			<version>${slf4j.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-api</artifactId>
+			<version>${junit.jupiter.version}</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter-engine</artifactId>
+			<version>${junit.jupiter.version}</version>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 
@@ -242,6 +256,12 @@
 							<goal>properties</goal>
 							<goal>analyze-only</goal>
 						</goals>
+						<configuration>
+							<failOnWarning>true</failOnWarning>
+							<ignoredUnusedDeclaredDependencies>
+								<ignoredUnusedDeclaredDependency>org.junit.jupiter:junit-jupiter-engine</ignoredUnusedDeclaredDependency>
+							</ignoredUnusedDeclaredDependencies>
+						</configuration>
 					</execution>
 				</executions>
 			</plugin>

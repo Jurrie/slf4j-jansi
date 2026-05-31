@@ -18,7 +18,20 @@ public class ConsoleLogger extends LegacyAbstractLogger
 
 	public enum LogLevel
 	{
-		TRACE, DEBUG, INFO, WARN, ERROR, NONE
+		TRACE, DEBUG, INFO, WARN, ERROR, NONE;
+
+		public static LogLevel fromString(final String logLevelString)
+		{
+			for (final LogLevel logLevel : LogLevel.values())
+			{
+				if (logLevel.name().equalsIgnoreCase(logLevelString))
+				{
+					return logLevel;
+				}
+			}
+
+			return DEFAULT_LOG_LEVEL;
+		}
 	}
 
 	public static final LogLevel DEFAULT_LOG_LEVEL = LogLevel.INFO;
@@ -70,34 +83,34 @@ public class ConsoleLogger extends LegacyAbstractLogger
 	@Override
 	public boolean isTraceEnabled()
 	{
-		return System.getProperty(LOG_LEVEL_PROPERTY_KEY, DEFAULT_LOG_LEVEL.name()).equalsIgnoreCase(LogLevel.TRACE.name());
+		return LogLevel.fromString(System.getProperty(LOG_LEVEL_PROPERTY_KEY)) == LogLevel.TRACE;
 	}
 
 	@Override
 	public boolean isDebugEnabled()
 	{
-		return System.getProperty(LOG_LEVEL_PROPERTY_KEY, DEFAULT_LOG_LEVEL.name()).equalsIgnoreCase(LogLevel.DEBUG.name()) || isTraceEnabled();
+		return LogLevel.fromString(System.getProperty(LOG_LEVEL_PROPERTY_KEY)) == LogLevel.DEBUG || isTraceEnabled();
 	}
 
 	@Override
 	public boolean isInfoEnabled()
 	{
-		return System.getProperty(LOG_LEVEL_PROPERTY_KEY, DEFAULT_LOG_LEVEL.name()).equalsIgnoreCase(LogLevel.INFO.name()) || isDebugEnabled();
+		return LogLevel.fromString(System.getProperty(LOG_LEVEL_PROPERTY_KEY)) == LogLevel.INFO || isDebugEnabled();
 	}
 
 	@Override
 	public boolean isWarnEnabled()
 	{
-		return System.getProperty(LOG_LEVEL_PROPERTY_KEY, DEFAULT_LOG_LEVEL.name()).equalsIgnoreCase(LogLevel.WARN.name()) || isInfoEnabled();
+		return LogLevel.fromString(System.getProperty(LOG_LEVEL_PROPERTY_KEY)) == LogLevel.WARN || isInfoEnabled();
 	}
 
 	@Override
 	public boolean isErrorEnabled()
 	{
-		return System.getProperty(LOG_LEVEL_PROPERTY_KEY, DEFAULT_LOG_LEVEL.name()).equalsIgnoreCase(LogLevel.ERROR.name()) || isWarnEnabled();
+		return LogLevel.fromString(System.getProperty(LOG_LEVEL_PROPERTY_KEY)) == LogLevel.ERROR || isWarnEnabled();
 	}
 
-	protected static String nowAsString()
+	private static String nowAsString()
 	{
 		return DATE_TIME_FORMATTER.format(LocalDateTime.now());
 	}
