@@ -196,6 +196,7 @@
 					<artifactId>dependency-check-maven</artifactId>
 					<version>12.2.2</version>
 					<configuration>
+						<failBuildOnCVSS>0</failBuildOnCVSS>
 						<nvdApiServerId>nvd-api-key</nvdApiServerId>
 						<retireJsForceUpdate>true</retireJsForceUpdate>
 						<assemblyAnalyzerEnabled>false</assemblyAnalyzerEnabled>
